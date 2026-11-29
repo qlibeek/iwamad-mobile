@@ -3,6 +3,7 @@ import { Stack, useLocalSearchParams, useRouter } from 'expo-router'
 
 import { useEvents } from '../../src/hooks/useEvents'
 import HolidayNote from '../../src/components/HolidayNote'
+import ChatPanel from '../../src/components/ChatPanel'
 
 export default function EventDetailsScreen() {
   const { id } = useLocalSearchParams<{ id: string }>()
@@ -57,6 +58,11 @@ export default function EventDetailsScreen() {
       <HolidayNote date={event.date} />
       <Text>{event.place}</Text>
       <Text>{event.seats} seats</Text>
+
+      <ChatPanel 
+        eventId={event.id} 
+        eventTitle={event.title} 
+      />
     </View>
   )
 }
