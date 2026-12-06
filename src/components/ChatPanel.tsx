@@ -10,6 +10,8 @@ import {
 import { sendMessage } from '../lib/chat'
 import { useChat } from '../hooks/useChat'
 import { askNotificationPermission } from '../lib/notifications'
+import { useRouter } from 'expo-router'
+import { useAuth } from '../context/AuthContext'
 
 type ChatPanelProps = {
   eventId: number
@@ -37,13 +39,15 @@ export default function ChatPanel({
     sendMessage(eventId, trimmed)
     setText('')
   }
-
+  const router = useRouter()
+  const { user } = useAuth()
   const newestFirst = [...messages].reverse()
 
-  return (
-    <View style={styles.container}>
-      <Text style={styles.heading}>Live chat</Text>
+ return (
+  <View style={styles.container}>
+    <Text style={styles.heading}>Live chat</Text>
 
+    {user ? (
       <View style={styles.inputRow}>
         <TextInput
           value={text}
@@ -65,6 +69,14 @@ export default function ChatPanel({
           <Text style={styles.sendText}>Send</Text>
         </Pressable>
       </View>
+    ) : (
+      <Pressable
+        onPress={() => router.push('/login')}
+        style={styles.sendButton}
+      >
+        <Text style={styles.sendText}>Sign in to chat</Text>
+      </Pressable>
+    )}
 
       <ScrollView
         style={styles.messages}

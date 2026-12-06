@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { Link } from 'expo-router'
+import { useRouter } from 'expo-router'
 
 export default function App() {
   const [likes, setLikes] = useState(0)
+  const router = useRouter()
 
   return (
     <View style={styles.container}>
@@ -24,6 +26,12 @@ export default function App() {
           <Text style={styles.eventsButtonText}>Events</Text>
         </Pressable>
       </Link>
+      <Pressable
+        onPress={() => router.push('/account')}
+        style={styles.button}
+      >
+        <Text style={styles.buttonText}>Account</Text>
+      </Pressable>
 
     </View>
   )
